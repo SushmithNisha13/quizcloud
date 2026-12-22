@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">QUIZ COMPLETED</p>
+      <h1>Your Result</h1>
+    </header>
+    <section class="score-card">
+      <div class="score">{{ score }} / {{ total }}</div>
+      <p class="percentage">{{ percentage }}%</p>
+      <p>{{ feedback }}</p>
+    </section>
+
+    <h2>Answer Review</h2>
+    {% for item in results %}
+    <section class="question-card">
+      <h3>{{ loop.index }}. {{ item.question }}</h3>
+      <p>Your answer:
+        {% if item.selected is not none and 0 <= item.selected < item.options|length %}
+          {{ item.options[item.selected] }}
+        {% else %}
+          Not answered
+        {% endif %}
+      </p>
+      <p class="{{ 'correct' if item.is_correct else 'incorrect' }}">
+        {{ 'Correct' if item.is_correct else 'Incorrect' }}
+      </p>
+      <p><strong>Correct answer:</strong> {{ item.options[item.correct_answer] }}</p>
+      <p class="muted">{{ item.explanation }}</p>
+    </section>
+    {% endfor %}
+    <a class="button-link" href="{{ url_for('home') }}">Take Quiz Again</a>
+    <footer>Online Quiz Application · Powered by Python and Flask</footer>
+  </main>
+</body>
+</html>
