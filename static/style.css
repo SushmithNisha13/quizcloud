@@ -1,0 +1,19 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fb; color: #172033; font-family: Arial, sans-serif; line-height: 1.55; }
+.container { width: min(850px, 92%); margin: 36px auto; }
+header { margin-bottom: 24px; }
+h1 { margin: 4px 0; font-size: 2.2rem; }
+h2 { font-size: 1.15rem; }
+.eyebrow { color: #3157c8; font-size: .78rem; font-weight: bold; letter-spacing: .12em; }
+.muted { color: #647084; }
+.question-card, .score-card { background: white; padding: 22px; margin: 16px 0; border-radius: 14px; box-shadow: 0 5px 18px #2030500d; }
+.option { display: flex; gap: 10px; padding: 9px 12px; margin: 7px 0; border: 1px solid #e1e6ef; border-radius: 9px; cursor: pointer; }
+.option:hover { background: #f5f7ff; }
+button, .button-link { display: inline-block; border: 0; border-radius: 9px; padding: 13px 22px; background: #3157c8; color: white; font-size: 1rem; text-decoration: none; cursor: pointer; }
+button:hover, .button-link:hover { background: #2444a4; }
+.score-card { text-align: center; }
+.score { font-size: 3rem; font-weight: bold; color: #3157c8; }
+.percentage { font-size: 1.4rem; font-weight: bold; }
+.correct { color: #13834a; font-weight: bold; }
+.incorrect { color: #c0392b; font-weight: bold; }
+footer { margin: 32px 0 12px; text-align: center; color: #8791a1; font-size: .85rem; }
